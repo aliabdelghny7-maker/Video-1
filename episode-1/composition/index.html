@@ -24,7 +24,7 @@
     .stone:after{content:"";position:absolute;inset:18%;border:5px solid #b6d9ff88;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
     .portal{width:500px;height:750px;border-radius:50%;border:18px solid #5639a8;box-shadow:0 0 35px #8c62ff, inset 0 0 65px #8c62ff;background:radial-gradient(ellipse,#a77aff44 0%,#34205e88 35%,#080a17 70%);margin-bottom:60px}
     .crown{font-size:170px;line-height:1;margin-bottom:35px;color:#a98aff;text-shadow:0 0 50px #855dff}
-    .caption{position:absolute;left:150px;right:150px;bottom:560px;font-size:46px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.08;font-weight:1000;letter-spacing:-.025em;color:var(--gold);text-transform:uppercase;-webkit-text-stroke:2px #241a00;text-shadow:0 5px 0 #281900,0 8px 20px #000;opacity:0}
+    .caption{position:absolute;left:190px;right:190px;bottom:650px;font-size:46px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.08;font-weight:1000;letter-spacing:-.025em;color:var(--gold);text-transform:uppercase;-webkit-text-stroke:2px #241a00;text-shadow:0 5px 0 #281900,0 8px 20px #000;opacity:0}
     .caption.show{opacity:1}
     .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 45%,#0009 100%)}
     .small{font-size:28px;letter-spacing:.22em;color:#aeb8d3;text-transform:uppercase;margin-top:45px}
@@ -54,7 +54,7 @@
   </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="49.03" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="48.90" data-width="1080" data-height="1920">
   <section class="scene s1 clip active" id="s1" data-start="0" data-duration="6.3"><div class="eyebrow">A world of hidden power</div><img class="art hero" src="assets/protagonist.svg" alt="The young protagonist"/><div class="headline">Everyone is born<br>with a <span class="gold">power.</span></div></section>
   <section class="scene s2 clip" id="s2" data-start="6.3" data-duration="3.4"><div class="eyebrow">Five known elements</div><img class="elemental-art" src="assets/elemental-sigils.svg" alt="The five known elements"/><div class="headline">Five <span class="gold">Elements.</span></div><div class="sub">Fire · Water · Earth · Lightning · Light</div></section>
   <section class="scene s3 clip" id="s3" data-start="9.7" data-duration="7.5"><div class="eyebrow">The ancient ritual</div><img class="art stone-art" src="assets/ancient-stone.svg" alt="The Ancient Stone"/><div class="headline">Touch the <span class="gold">Ancient Stone.</span></div></section>
@@ -62,10 +62,10 @@
   <section class="scene s5 clip" id="s5" data-start="23.7" data-duration="2.7"><div class="eyebrow">The outcast</div><img class="art hero" src="assets/protagonist.svg" alt="The boy walking alone"/><div class="headline">They called him<br><span class="gold">Powerless.</span></div><div class="sub">And he walked away alone.</div></section>
   <section class="scene s6 clip" id="s6" data-start="26.4" data-duration="6.3"><div class="eyebrow">The forbidden forest</div><img class="art portal-art" src="assets/forest-portal.svg" alt="A glowing portal in the forbidden forest"/></section>
   <section class="scene s7 clip" id="s7" data-start="32.7" data-duration="6.5"><div class="eyebrow">The forgotten ruler</div><img class="art king-art" src="assets/dark-king.svg" alt="The mysterious Dark King"/><div class="headline">The <span class="gold">Dark King.</span></div></section>
-  <section class="scene s8 clip" id="s8" data-start="39.2" data-duration="9.83"><div class="eyebrow">The awakening</div><img class="awakening-art" src="assets/dark-awakening.svg" alt="The power of Darkness awakening"/><div class="headline">The power of<br><span class="gold">Darkness</span><br>has awakened.</div></section>
-  <audio id="narration" src="assets/episode-1-narration.wav" data-start="0" data-duration="49.03" data-track-index="10" data-volume="1"></audio>
+  <section class="scene s8 clip" id="s8" data-start="39.2" data-duration="9.70"><div class="eyebrow">The awakening</div><img class="awakening-art" src="assets/dark-awakening.svg" alt="The power of Darkness awakening"/><div class="headline">The power of<br><span class="gold">Darkness</span><br>has awakened.</div></section>
+  <audio id="narration" src="assets/episode-1-narration.wav" data-start="0" data-duration="48.90" data-track-index="10" data-volume="1"></audio>
   <div class="thumbnail-title" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:100px 140px;background:radial-gradient(ellipse,#18264a 0%,#080a17 75%);z-index:5;pointer-events:none"><div style="font-size:28px;letter-spacing:.25em;color:#ffd83d;font-weight:800">THE FORGOTTEN ELEMENT</div><div style="font-size:76px;font-weight:900;line-height:1.05;margin-top:34px">THE BOY<br>WITHOUT AN<br><span style="color:#ffd83d">ELEMENT</span></div></div>
-  <div class="caption clip" id="caption" data-start="0" data-duration="90"></div>
+  <div class="caption clip" id="caption" data-start="0" data-duration="48.90"></div>
   <div class="vignette"></div>
 </div>
 <script>
@@ -100,7 +100,7 @@
     [41.266,42.901,"THE BOY'S EYES TURN BLACK."],
     [42.981,45.925,"FOR THE FIRST TIME IN A THOUSAND YEARS…"],
     [46.005,47.968,"THE POWER OF DARKNESS HAS AWAKENED."],
-    [48.048,49.029,"TO BE CONTINUED."]
+    [48.048,48.90,"TO BE CONTINUED."]
   ];
   beats.forEach(([start,end,label])=>{
     tl.call(()=>{const el=document.getElementById("caption");el.textContent=label;},{},start);
