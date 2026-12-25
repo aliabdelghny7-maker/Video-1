@@ -29,18 +29,31 @@
     .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 45%,#0009 100%)}
     .small{font-size:28px;letter-spacing:.22em;color:#aeb8d3;text-transform:uppercase;margin-top:45px}
     .final{font-size:68px;color:var(--gold);letter-spacing:.12em;font-weight:900}
+
+    .art{display:block;width:470px;height:590px;object-fit:contain;margin:0 auto 28px;filter:drop-shadow(0 24px 35px #0009)}
+    .art.hero{width:430px;height:560px}
+    .art.stone-art{width:420px;height:520px;filter:drop-shadow(0 0 55px #80bfff66)}
+    .art.portal-art{width:660px;height:790px;object-fit:cover;filter:drop-shadow(0 0 50px #8b5cff88)}
+    .art.king-art{width:500px;height:650px;filter:drop-shadow(0 0 55px #895dff77)}
+    .scene.s1{background:radial-gradient(ellipse at 50% 65%,#233a62 0%,transparent 50%)}
+    .scene.s4{background:radial-gradient(ellipse at 50% 55%,#1a2033 0%,#080a17 65%)}
+    .scene.s6{background:linear-gradient(#080b18aa,#080b18aa),url('assets/forest-portal.svg') center/cover}
+    .scene.s7{background:radial-gradient(ellipse at 50% 45%,#30204e 0%,#080a17 68%)}
+    .scene.s8{background:radial-gradient(ellipse at 50% 50%,#2b1748 0%,#080a17 70%)}
+    .scene.s5{background:radial-gradient(ellipse at 50% 55%,#1a2742 0%,#080a17 70%)}
+    .caption{z-index:4}
   </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="90" data-width="1080" data-height="1920">
-  <section class="scene clip active" id="s1" data-start="0" data-duration="10"><div class="eyebrow">A world of hidden power</div><div class="headline">Everyone is born<br>with a <span class="gold">power.</span></div><div class="sub">But it only awakens when you turn fifteen.</div></section>
+  <section class="scene s1 clip active" id="s1" data-start="0" data-duration="10"><div class="eyebrow">A world of hidden power</div><img class="art hero" src="assets/protagonist.svg" alt="The young protagonist"/><div class="headline">Everyone is born<br>with a <span class="gold">power.</span></div><div class="sub">But it only awakens when you turn fifteen.</div></section>
   <section class="scene clip" id="s2" data-start="10" data-duration="11"><div class="eyebrow">Five known elements</div><div class="orb"></div><div class="headline">Fire</div><div class="sub">Water · Earth · Lightning · Light</div></section>
-  <section class="scene clip" id="s3" data-start="21" data-duration="10"><div class="eyebrow">The ancient ritual</div><div class="stone"></div><div class="headline">Touch the <span class="gold">Ancient Stone.</span></div></section>
-  <section class="scene clip" id="s4" data-start="31" data-duration="12"><div class="eyebrow">The awakening ceremony</div><div class="stone" style="filter:grayscale(1);opacity:.55"></div><div class="headline">But for him…<br><span class="gold">Nothing.</span></div></section>
-  <section class="scene clip" id="s5" data-start="43" data-duration="9"><div class="eyebrow">The outcast</div><div class="headline">They called him<br><span class="gold">Powerless.</span></div><div class="sub">And he walked away alone.</div></section>
-  <section class="scene clip" id="s6" data-start="52" data-duration="12"><div class="eyebrow">The forbidden forest</div><div class="portal"></div></section>
-  <section class="scene clip" id="s7" data-start="64" data-duration="13"><div class="eyebrow">The forgotten ruler</div><div class="crown">♛</div><div class="headline">The <span class="gold">Dark King.</span></div><div class="sub">“You are not powerless…<br>you are the one we've been waiting for.”</div></section>
-  <section class="scene clip" id="s8" data-start="77" data-duration="13"><div class="eyebrow">The awakening</div><div class="headline">The power of<br><span class="gold">Darkness</span><br>has awakened.</div><div class="small final">To be continued…</div></section>
+  <section class="scene clip" id="s3" data-start="21" data-duration="10"><div class="eyebrow">The ancient ritual</div><img class="art stone-art" src="assets/ancient-stone.svg" alt="The Ancient Stone"/><div class="headline">Touch the <span class="gold">Ancient Stone.</span></div></section>
+  <section class="scene s4 clip" id="s4" data-start="31" data-duration="12"><div class="eyebrow">The awakening ceremony</div><img class="art hero" src="assets/protagonist.svg" alt="The boy before the silent stone" style="filter:grayscale(.8) brightness(.7)"/><div class="headline">But for him…<br><span class="gold">Nothing.</span></div></section>
+  <section class="scene s5 clip" id="s5" data-start="43" data-duration="9"><div class="eyebrow">The outcast</div><img class="art hero" src="assets/protagonist.svg" alt="The boy walking alone"/><div class="headline">They called him<br><span class="gold">Powerless.</span></div><div class="sub">And he walked away alone.</div></section>
+  <section class="scene s6 clip" id="s6" data-start="52" data-duration="12"><div class="eyebrow">The forbidden forest</div><img class="art portal-art" src="assets/forest-portal.svg" alt="A glowing portal in the forbidden forest"/></section>
+  <section class="scene s7 clip" id="s7" data-start="64" data-duration="13"><div class="eyebrow">The forgotten ruler</div><img class="art king-art" src="assets/dark-king.svg" alt="The mysterious Dark King"/><div class="headline">The <span class="gold">Dark King.</span></div><div class="sub">“You are not powerless…<br>you are the one we've been waiting for.”</div></section>
+  <section class="scene s8 clip" id="s8" data-start="77" data-duration="13"><div class="eyebrow">The awakening</div><img class="art hero" src="assets/protagonist.svg" alt="The protagonist awakens to darkness" style="filter:drop-shadow(0 0 55px #8b5cff) grayscale(1)"/><div class="headline">The power of<br><span class="gold">Darkness</span><br>has awakened.</div><div class="small final">To be continued…</div></section>
   <div class="thumbnail-title" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:100px 140px;background:radial-gradient(ellipse,#18264a 0%,#080a17 75%);z-index:5;pointer-events:none"><div style="font-size:28px;letter-spacing:.25em;color:#ffd83d;font-weight:800">THE FORGOTTEN ELEMENT</div><div style="font-size:76px;font-weight:900;line-height:1.05;margin-top:34px">THE BOY<br>WITHOUT AN<br><span style="color:#ffd83d">ELEMENT</span></div></div>
   <div class="caption clip" id="caption" data-start="0" data-duration="90"></div>
   <div class="vignette"></div>
