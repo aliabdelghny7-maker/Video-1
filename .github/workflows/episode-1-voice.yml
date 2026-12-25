@@ -1,0 +1,55 @@
+name: Episode 1 narration (Piper)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - episode-1-production
+    paths:
+      - "episode-1/voiceover.txt"
+      - "episode-1/VOICE_PROFILE.md"
+      - ".github/workflows/episode-1-voice.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-narration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out episode branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Piper
+        run: python -m pip install --upgrade pip piper-tts
+
+      - name: Download selected English voice
+        run: |
+          mkdir -p .tts
+          curl -L --fail --retry 3 \
+            "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" \
+            -o .tts/en_US-lessac-medium.onnx
+          curl -L --fail --retry 3 \
+            "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" \
+            -o .tts/en_US-lessac-medium.onnx.json
+
+      - name: Synthesize narration
+        run: |
+          piper \
+            --model .tts/en_US-lessac-medium.onnx \
+            --config .tts/en_US-lessac-medium.onnx.json \
+            --output_file episode-1-narration.wav \
+            < episode-1/voiceover.txt
+
+      - name: Upload narration artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-1-narration-wav
+          path: episode-1-narration.wav
+          if-no-files-found: error
+          retention-days: 14
