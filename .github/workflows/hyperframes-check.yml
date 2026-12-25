@@ -29,6 +29,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+      - name: Run HyperFrames lint
+        working-directory: episode-1/composition
+        run: npx --yes hyperframes@0.10.72 lint
       - name: Run HyperFrames check
         working-directory: episode-1/composition
         run: npx --yes hyperframes@0.10.72 check
