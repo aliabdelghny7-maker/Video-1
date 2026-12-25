@@ -1,0 +1,34 @@
+name: HyperFrames composition check
+
+on:
+  push:
+    branches:
+      - episode-1-production
+    paths:
+      - "episode-1/composition/**"
+      - ".github/workflows/hyperframes-check.yml"
+  pull_request:
+    branches:
+      - episode-1-production
+    paths:
+      - "episode-1/composition/**"
+      - ".github/workflows/hyperframes-check.yml"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Run HyperFrames check
+        working-directory: episode-1/composition
+        run: npx --yes hyperframes@0.10.72 check
