@@ -16,10 +16,10 @@ In a kingdom where every fifteen-year-old discovers an elemental power by touchi
 - [CAPTION_PLAN.md](CAPTION_PLAN.md) — English caption copy.
 
 ## Current status
-The HyperFrames composition has been initialized with CLI v0.10.72. Its first animatic uses CSS-generated fantasy placeholders and timed captions; it is not yet the finished Roblox-style video. The project passed `npx hyperframes check` with non-blocking warnings.
+The HyperFrames composition has been initialized with CLI v0.10.72. The first visual pass now includes original SVG artwork for the protagonist, Ancient Stone, forbidden-forest portal, and Dark King, with animated scene transitions and timed English captions. This is still a stylized vector animatic, not captured Roblox gameplay or the finished video. The initial project check passed with non-blocking warnings; the latest artwork update has not yet been re-run through the CLI.
 
 ## Remaining production work
-1. Replace the abstract placeholders with approved character, environment, and action footage.
+1. Expand the SVG art into scene-specific poses and add approved character, environment, and action footage where available.
 2. Record or generate the English narration and add music and sound effects.
 3. Re-time captions against the final narration.
 4. Review the Studio preview, fix remaining layout warnings, then render and verify the MP4.
