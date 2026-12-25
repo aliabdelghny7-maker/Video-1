@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root{--gold:#ffd83d;--white:#f7f4ee;--muted:#a8a8b5;--night:#080a17;--blue:#172c55}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+    #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#18264a 0%,#0a1023 45%,#050711 100%)}
+    .scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:100px 160px 360px;opacity:0}
+    .scene.active{opacity:1}
+    .eyebrow{font-size:27px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:34px;font-weight:700}
+    .headline{font-size:52px;line-height:1.05;font-weight:900;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 8px 35px #000b}
+    .sub{font-size:28px;line-height:1.35;color:#d6d9e6;margin-top:30px;max-width:850px}
+    .gold{color:var(--gold)}
+    .orb{width:310px;height:310px;border-radius:50%;margin:0 auto 65px;position:relative;background:radial-gradient(circle at 38% 32%,#fff 0%,#ffd85c 7%,#ff8a24 23%,#a52a32 48%,#250e2e 72%,transparent 73%);filter:drop-shadow(0 0 65px #ff8a2470)}
+    .orb.water{background:radial-gradient(circle at 38% 32%,#fff 0%,#a7f4ff 8%,#28b8ff 30%,#154b9a 60%,transparent 73%);filter:drop-shadow(0 0 65px #28b8ff80)}
+    .orb.earth{background:radial-gradient(circle at 38% 32%,#e8ffc0 0%,#8ecb68 15%,#39794a 44%,#1d3c31 68%,transparent 73%);filter:drop-shadow(0 0 65px #6cc87870)}
+    .orb.lightning{background:radial-gradient(circle at 38% 32%,#fff 0%,#fff7a0 12%,#f4c52f 38%,#7855c5 65%,transparent 73%);filter:drop-shadow(0 0 65px #d5b5ff80)}
+    .orb.light{background:radial-gradient(circle at 38% 32%,#fff 0%,#fff9d5 22%,#ffe17a 46%,#f7a83c 65%,transparent 73%);filter:drop-shadow(0 0 65px #ffe17a90)}
+    .stone{width:390px;height:520px;margin:0 auto 60px;border-radius:48% 48% 35% 35%;background:linear-gradient(135deg,#d7e9ff,#536b8e 25%,#192a48 55%,#080d1c 85%);clip-path:polygon(25% 0,75% 0,100% 25%,90% 100%,10% 100%,0 25%);box-shadow:0 0 90px #9acbff55;position:relative}
+    .stone:after{content:"";position:absolute;inset:18%;border:5px solid #b6d9ff88;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+    .portal{width:500px;height:750px;border-radius:50%;border:18px solid #5639a8;box-shadow:0 0 35px #8c62ff, inset 0 0 65px #8c62ff;background:radial-gradient(ellipse,#a77aff44 0%,#34205e88 35%,#080a17 70%);margin-bottom:60px}
+    .crown{font-size:170px;line-height:1;margin-bottom:35px;color:#a98aff;text-shadow:0 0 50px #855dff}
+    .caption{position:absolute;left:150px;right:150px;bottom:560px;font-size:46px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.08;font-weight:1000;letter-spacing:-.025em;color:var(--gold);text-transform:uppercase;-webkit-text-stroke:2px #241a00;text-shadow:0 5px 0 #281900,0 8px 20px #000;opacity:0}
+    .caption.show{opacity:1}
+    .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 45%,#0009 100%)}
+    .small{font-size:28px;letter-spacing:.22em;color:#aeb8d3;text-transform:uppercase;margin-top:45px}
+    .final{font-size:68px;color:var(--gold);letter-spacing:.12em;font-weight:900}
+  </style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90" data-width="1080" data-height="1920">
+  <section class="scene clip active" id="s1" data-start="0" data-duration="10"><div class="eyebrow">A world of hidden power</div><div class="headline">Everyone is born<br>with a <span class="gold">power.</span></div><div class="sub">But it only awakens when you turn fifteen.</div></section>
+  <section class="scene clip" id="s2" data-start="10" data-duration="11"><div class="eyebrow">Five known elements</div><div class="orb"></div><div class="headline">Fire</div><div class="sub">Water · Earth · Lightning · Light</div></section>
+  <section class="scene clip" id="s3" data-start="21" data-duration="10"><div class="eyebrow">The ancient ritual</div><div class="stone"></div><div class="headline">Touch the <span class="gold">Ancient Stone.</span></div></section>
+  <section class="scene clip" id="s4" data-start="31" data-duration="12"><div class="eyebrow">The awakening ceremony</div><div class="stone" style="filter:grayscale(1);opacity:.55"></div><div class="headline">But for him…<br><span class="gold">Nothing.</span></div></section>
+  <section class="scene clip" id="s5" data-start="43" data-duration="9"><div class="eyebrow">The outcast</div><div class="headline">They called him<br><span class="gold">Powerless.</span></div><div class="sub">And he walked away alone.</div></section>
+  <section class="scene clip" id="s6" data-start="52" data-duration="12"><div class="eyebrow">The forbidden forest</div><div class="portal"></div></section>
+  <section class="scene clip" id="s7" data-start="64" data-duration="13"><div class="eyebrow">The forgotten ruler</div><div class="crown">♛</div><div class="headline">The <span class="gold">Dark King.</span></div><div class="sub">“You are not powerless…<br>you are the one we've been waiting for.”</div></section>
+  <section class="scene clip" id="s8" data-start="77" data-duration="13"><div class="eyebrow">The awakening</div><div class="headline">The power of<br><span class="gold">Darkness</span><br>has awakened.</div><div class="small final">To be continued…</div></section>
+  <div class="thumbnail-title" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:100px 140px;background:radial-gradient(ellipse,#18264a 0%,#080a17 75%);z-index:5;pointer-events:none"><div style="font-size:28px;letter-spacing:.25em;color:#ffd83d;font-weight:800">THE FORGOTTEN ELEMENT</div><div style="font-size:76px;font-weight:900;line-height:1.05;margin-top:34px">THE BOY<br>WITHOUT AN<br><span style="color:#ffd83d">ELEMENT</span></div></div>
+  <div class="caption clip" id="caption" data-start="0" data-duration="90"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({paused:true});
+  const beats=[
+    [0,10,"EVERYONE IS BORN WITH A POWER."], [10,21,"BUT IT AWAKENS AT FIFTEEN."],
+    [21,31,"THE ANCIENT STONE REVEALS YOUR ELEMENT."], [31,37,"BUT WHEN HE TOUCHES THE STONE…"],
+    [37,43,"NOTHING HAPPENS."], [43,52,"THEY CALL HIM… POWERLESS."],
+    [52,64,"A PORTAL IN THE FORBIDDEN FOREST."], [64,77,"YOU ARE NOT POWERLESS."],
+    [77,90,"THE POWER OF DARKNESS HAS AWAKENED."]
+  ];
+  document.querySelectorAll('.scene').forEach((scene,i)=>{
+    const start=Number(scene.dataset.start), duration=Number(scene.dataset.duration);
+    tl.fromTo(scene,{autoAlpha:0,scale:1.035},{autoAlpha:1,scale:1,duration:.45,ease:'power2.out',immediateRender:false},start);
+    tl.to(scene,{scale:1.055,duration:Math.max(1,duration-.4),ease:'none'},start+.4);
+    if(i>0) tl.to(document.querySelectorAll('.scene')[i-1],{autoAlpha:0,duration:.3},start+duration-.3);
+  });
+  beats.forEach(([start,end,label])=>{
+    tl.call(()=>{document.getElementById('caption').textContent=label;},{},start);
+    tl.fromTo('#caption',{autoAlpha:0,y:25},{autoAlpha:1,y:0,duration:.2},start+.1);
+    tl.to('#caption',{autoAlpha:0,y:-12,duration:.18},end-.2);
+  });
+  tl.to('.thumbnail-title',{autoAlpha:0,duration:.25},.8);
+  tl.seek(0);
+  window.__timelines.main=tl;
+</script>
+</body>
+</html>
