@@ -1,0 +1,43 @@
+# Dependencies and local tooling
+node_modules/
+.pnpm-store/
+.npm/
+.cache/
+.hyperframes/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Source media and generated media
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Generated exports
+renders/
+output/
+dist/
+build/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
