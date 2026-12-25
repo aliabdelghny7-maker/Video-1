@@ -1,0 +1,46 @@
+name: Bootstrap HyperFrames project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Generate a real HyperFrames project
+        run: npx --yes hyperframes init video-project --skip-skills --non-interactive
+
+      - name: Validate the generated project
+        run: |
+          npx --yes hyperframes lint ./video-project
+          npx --yes hyperframes doctor
+
+      - name: Commit generated project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video-project
+          if git diff --cached --quiet; then
+            echo "No generated project changes to commit."
+          else
+            git commit -m "Scaffold runnable HyperFrames video project"
+            git push
+          fi
