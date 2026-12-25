@@ -52,7 +52,7 @@ jobs:
           cp episode-1-narration.wav episode-1/composition/assets/episode-1-narration.wav
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add episode-1/composition/assets/episode-1-narration.wav
+          git add -f episode-1/composition/assets/episode-1-narration.wav
           git commit -m "Add episode 1 narration audio" || echo "No narration changes to commit"
           git push
 
