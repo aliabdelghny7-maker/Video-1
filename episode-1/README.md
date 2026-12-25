@@ -2,18 +2,26 @@
 
 **Working title:** The Boy Without an Element  
 **Language:** English  
-**Format:** Vertical 9:16 short-form video  
-**Visual direction:** Stylized Roblox-like 3D fantasy gameplay, quick cuts, expressive characters, dramatic camera movement, bold yellow English captions near the lower center.
+**Format:** Vertical 9:16 short-form video (1080 × 1920)  
+**Target runtime:** 90 seconds  
+**Visual direction:** Stylized fantasy animatic with dramatic dark-blue lighting, glowing elemental motifs, and bold yellow English captions.
 
 ## Story
 In a kingdom where every fifteen-year-old discovers an elemental power by touching an ancient stone, the protagonist appears to have no power. After being mocked, he wanders into a forbidden forest and encounters the mysterious Dark King, who reveals that the boy's power is Darkness.
 
-## Production pipeline
-1. Generate or source the shots listed in [SHOTLIST.md](SHOTLIST.md).
-2. Record or generate the English narration in [SCRIPT.md](SCRIPT.md).
-3. Assemble the approved clips, narration, music, sound effects and captions in HyperFrames.
-4. Review the preview, run `npx hyperframes lint` and `npx hyperframes check`.
-5. Render only after review using the HyperFrames CLI instructions in the repository skill.
+## Project files
+- `composition/` — HyperFrames project scaffold and first animated 90-second animatic.
+- [SCRIPT.md](SCRIPT.md) — English voice-over script.
+- [SHOTLIST.md](SHOTLIST.md) — Eight-scene visual plan.
+- [CAPTION_PLAN.md](CAPTION_PLAN.md) — English caption copy.
 
-## Important
-This folder contains the episode's production brief and editorial plan. It is not a rendered video. Source footage, narration audio, generated clips and final export have not yet been added.
+## Current status
+The HyperFrames composition has been initialized with CLI v0.10.72. Its first animatic uses CSS-generated fantasy placeholders and timed captions; it is not yet the finished Roblox-style video. The project passed `npx hyperframes check` with non-blocking warnings.
+
+## Remaining production work
+1. Replace the abstract placeholders with approved character, environment, and action footage.
+2. Record or generate the English narration and add music and sound effects.
+3. Re-time captions against the final narration.
+4. Review the Studio preview, fix remaining layout warnings, then render and verify the MP4.
+
+No source footage or rendered export is included in this folder.
