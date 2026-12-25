@@ -35,3 +35,13 @@ jobs:
       - name: Run HyperFrames check
         working-directory: episode-1/composition
         run: npx --yes hyperframes@0.10.72 check
+      - name: Render episode 1 MP4
+        working-directory: episode-1/composition
+        run: npx --yes hyperframes@0.10.72 render --output episode-1.mp4
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-forgotten-element-episode-1
+          path: episode-1/composition/episode-1.mp4
+          if-no-files-found: error
+          retention-days: 14
