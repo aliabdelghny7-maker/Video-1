@@ -14,9 +14,12 @@ In a kingdom where every fifteen-year-old discovers an elemental power by touchi
 - [SCRIPT.md](SCRIPT.md) — English voice-over script.
 - [SHOTLIST.md](SHOTLIST.md) — Eight-scene visual plan.
 - [CAPTION_PLAN.md](CAPTION_PLAN.md) — English caption copy.
+- [VOICEOVER.md](VOICEOVER.md) — timed English narration and recording direction.
+- [SOUND_DESIGN.md](SOUND_DESIGN.md) — music and sound-effects cue sheet.
+- [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md) — current production status and remaining work.
 
 ## Current status
-The HyperFrames composition has been initialized with CLI v0.10.72. The first visual pass now includes original SVG artwork for the protagonist, Ancient Stone, forbidden-forest portal, and Dark King, with animated scene transitions and timed English captions. This is still a stylized vector animatic, not captured Roblox gameplay or the finished video. The initial project check passed with non-blocking warnings; the latest artwork update has not yet been re-run through the CLI.
+The HyperFrames composition has been initialized with CLI v0.10.72. The visual pass now includes original SVG artwork for the protagonist, Ancient Stone, forbidden-forest portal, Dark King, five elemental sigils, and the Darkness awakening effect, with animated scene transitions and timed English captions. English voice-over timing and a sound-design cue sheet are documented. This is still a stylized vector animatic, not captured Roblox gameplay or the finished video. The initial project check passed with non-blocking warnings; the latest artwork update has not yet been re-run through the CLI.
 
 ## Remaining production work
 1. Expand the SVG art into scene-specific poses and add approved character, environment, and action footage where available.
