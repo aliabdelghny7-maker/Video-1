@@ -1,0 +1,42 @@
+name: Episode 1 video render
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - episode-1-production
+    paths:
+      - "episode-1/composition/**"
+      - ".github/workflows/episode-1-render.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-episode:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: episode-1/composition
+    steps:
+      - name: Check out episode branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check composition
+        run: npx --yes hyperframes@0.10.72 check
+
+      - name: Render MP4
+        run: npx --yes hyperframes@0.10.72 render --output episode-1.mp4
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-forgotten-element-episode-1
+          path: episode-1/composition/episode-1.mp4
+          if-no-files-found: error
+          retention-days: 14
