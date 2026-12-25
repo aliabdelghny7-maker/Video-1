@@ -27,3 +27,10 @@ First candidate for a no-cost, locally generated scratch narration: **Piper TTS,
 ## Approval note
 
 This profile is a production target. The final voice track must be listened to and approved before it is treated as final.
+
+
+## Render target
+
+- Output file: `episode-1-narration.wav` (mono narration master from the workflow).
+- Generate a fresh WAV artifact from the checked-in narration text whenever the voice profile, narration text, or workflow changes.
+- This is a generic synthetic voice preset; it is not intended to reproduce the identity of any reference speaker.
