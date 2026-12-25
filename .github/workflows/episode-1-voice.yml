@@ -11,7 +11,7 @@ on:
       - ".github/workflows/episode-1-voice.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   generate-narration:
@@ -45,6 +45,16 @@ jobs:
             --config .tts/en_US-lessac-medium.onnx.json \
             --output_file episode-1-narration.wav \
             < episode-1/voiceover.txt
+
+      - name: Save narration WAV to repository
+        run: |
+          mkdir -p episode-1/composition/assets
+          cp episode-1-narration.wav episode-1/composition/assets/episode-1-narration.wav
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episode-1/composition/assets/episode-1-narration.wav
+          git commit -m "Add episode 1 narration audio" || echo "No narration changes to commit"
+          git push
 
       - name: Upload narration artifact
         uses: actions/upload-artifact@v4
